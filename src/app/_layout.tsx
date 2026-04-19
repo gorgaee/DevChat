@@ -4,6 +4,8 @@ import * as Sentry from "@sentry/react-native";
 import { Stack } from "expo-router";
 import "../../global.css";
 
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
 Sentry.init({
   dsn: "https://664f50bc50387c552614c2c6bd06e370@o4511241611051008.ingest.de.sentry.io/4511241617604688",
 
@@ -28,10 +30,12 @@ Sentry.init({
 export default function RootLayout() {
   return (
     <ClerkProvider tokenCache={tokenCache}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="(auth)" />
-      </Stack>
+      <GestureHandlerRootView className="flex-1">
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="(auth)" />
+        </Stack>
+      </GestureHandlerRootView>
     </ClerkProvider>
   );
 }
